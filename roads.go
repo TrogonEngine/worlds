@@ -873,10 +873,20 @@ func (n *Network) Landmark(name string) (Landmark, bool) {
 // Route returns a shortest walk along road cells from one road cell to
 // another, both included, or nil when either is off the roads.
 func (n *Network) Route(from, to procedural.Cell) []procedural.Cell {
+	return n.RouteAvoiding(from, to, nil)
+}
+
+// RouteAvoiding finds a shortest road route without entering a blocked cell.
+// A walker already in a closed cell may leave it. The predicate must remain
+// stable during the search. A nil predicate leaves all roads open.
+func (n *Network) RouteAvoiding(from, to procedural.Cell, blocked func(procedural.Cell) bool) []procedural.Cell {
 	a, okA := n.ground.index(from)
 	b, okB := n.ground.index(to)
 	if !okA || !okB || !n.road[a] || !n.road[b] {
 		return nil
+	}
+	if a == b {
+		return []procedural.Cell{from}
 	}
 	parent := make([]int32, len(n.road))
 	for i := range parent {
@@ -887,7 +897,7 @@ func (n *Network) Route(from, to procedural.Cell) []procedural.Cell {
 	var nb [4]int32
 	for i := 0; i < len(queue) && parent[b] < 0; i++ {
 		for _, c := range n.ground.neighbours(queue[i], &nb) {
-			if n.road[c] && parent[c] < 0 {
+			if n.road[c] && parent[c] < 0 && (blocked == nil || !blocked(n.ground.cell(c))) {
 				parent[c] = queue[i]
 				queue = append(queue, c)
 			}
