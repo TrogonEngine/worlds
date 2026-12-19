@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.0-alpha.6 - 2026-12-19
+
+### Changed
+
+- Connect terrain crossings, world edits and settlement simulation ([#19](https://github.com/TrogonEngine/worlds/pull/19))
+- Connect Trogon Worlds to the GitHub Pages guides ([#20](https://github.com/TrogonEngine/worlds/pull/20))
+
+[Full comparison](https://github.com/TrogonEngine/worlds/compare/v0.1.0-alpha.5...v0.1.0-alpha.6)
+
 ## v0.1.0-alpha.5 - 2026-12-16
 
 ### Added
