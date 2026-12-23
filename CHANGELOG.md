@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.2.0 - 2026-12-23
+
+### Added
+
+- feat(terrain): layered ground and painted tracks ([#29](https://github.com/TrogonEngine/worlds/pull/29))
+
+### Performance
+
+- perf: step along lattice cells for samples and ground textures ([#28](https://github.com/TrogonEngine/worlds/pull/28))
+
+[Full comparison](https://github.com/TrogonEngine/worlds/compare/v0.1.1...v0.2.0)
+
 ## v0.1.1 - 2026-12-21
 
 ### Fixed
